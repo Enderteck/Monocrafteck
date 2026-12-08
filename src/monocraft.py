@@ -1,4 +1,4 @@
-# Monocraft, a monospaced font for developers who like Minecraft a bit too much.
+# {FONT_NAME}, a monospaced font for developers who like Minecraft a bit too much.
 # Copyright (C) 2022-2024 Idrees Hassan
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,6 +25,7 @@ from polygonizer import PixelImage, generatePolygons
 from generate_continuous_ligatures import generate_continuous_ligatures
 
 PIXEL_SIZE = 120
+FONT_NAME = "Monocrafteck"
 WEIGHT_STROKE_OFFSETS = {
 	"Black": 0.3,
 	"Bold": 0.2,
@@ -127,9 +128,9 @@ def generateFont(
 	for font in fontList:
 		if font is None:
 			continue
-		font.fontname = "Monocraft"
-		font.familyname = "Monocraft"
-		font.fullname = "Monocraft"
+		font.fontname = FONT_NAME
+		font.familyname = FONT_NAME
+		font.fullname = FONT_NAME
 		font.copyright = "Idrees Hassan, https://github.com/IdreesInc/Monocraft"
 		font.encoding = "UnicodeFull"
 		font.version = "4.2"
@@ -170,9 +171,9 @@ def generateFont(
 		font = fontList[index]
 		if font is not None:
 			if config.suffix:
-				font.fontname = f"Monocraft-{config.suffix}"
+				font.fontname = f"{FONT_NAME}-{config.suffix}"
 				font.fullname = (
-					f"Monocraft{' ' + config.suffix.replace('-', ' ')}"
+					f"{FONT_NAME}{' ' + config.suffix.replace('-', ' ')}"
 				)
 			font.weight = config.weight
 			font.macstyle = config.macstyle
@@ -199,7 +200,7 @@ def generateFont(
 
 	if output_ttc:
 		fontList[0].generateTtc(
-			outputDir + "Monocraft-no-ligatures.ttc",
+			outputDir + "{FONT_NAME}-no-ligatures.ttc",
 			[i for i in fontList[1:] if i is not None],
 			ttcflags=("merge",),
 			layer=1,
@@ -236,7 +237,7 @@ def generateFont(
 	if output_ttc:
 		print("Generating ttc bundle...")
 		fontList[0].generateTtc(
-			outputDir + "Monocraft.ttc",
+			outputDir + "{FONT_NAME}.ttc",
 			[i for i in fontList[1:] if i is not None],
 			ttcflags=("merge",),
 			layer=1,

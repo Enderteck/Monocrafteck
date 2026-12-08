@@ -1,46 +1,44 @@
 #!/bin/bash
 
-echo "Beginning to craft Monocraft..."
+FONT_NAME="Monocrafteck"
+
+echo "Beginning to craft ${FONT_NAME}..."
 cd ../src
 
 rm -rf ../dist
 mkdir -p ../dist
 
-python3.12 ../src/monocraft.py -a --output-ttc
+python ../src/monocraft.py -a --output-ttc
 
 cd ../dist
-mkdir -p Monocraft-otf
-mkdir -p Monocraft-ttf
-mkdir -p Monocraft-otf/weights
-mkdir -p Monocraft-ttf/weights
+mkdir -p "${FONT_NAME}-otf/weights"
+mkdir -p "${FONT_NAME}-ttf/weights"
 
-mv Monocraft.ttf Monocraft-ttf/Monocraft.ttf
-mv Monocraft.otf Monocraft-otf/Monocraft.otf
+mv "${FONT_NAME}.ttf" "${FONT_NAME}-ttf/${FONT_NAME}.ttf"
+mv "${FONT_NAME}.otf" "${FONT_NAME}-otf/${FONT_NAME}.otf"
 
-mkdir -p Monocraft-ttf/weights
-for file in Monocraft-*.ttf; do
+for file in "${FONT_NAME}"-*.ttf; do
 	ttfautohint --fallback-stem-width=60  --stem-width-mode="nnn" --no-info "$file" "hinted-$file"
 	mv "hinted-$file" "$file"
-	mv "$file" "Monocraft-ttf/weights/$file"
+	mv "$file" "${FONT_NAME}-ttf/weights/$file"
 done
 
-mkdir -p Monocraft-otf/weights
-for file in Monocraft-*.otf; do
-	mv "$file" "Monocraft-otf/weights/$file"
+for file in "${FONT_NAME}"-*.otf; do
+	mv "$file" "${FONT_NAME}-otf/weights/$file"
 done
 
-zip -r Monocraft-ttf.zip Monocraft-ttf
-zip -r Monocraft-otf.zip Monocraft-otf
+zip -r "${FONT_NAME}-ttf.zip" "${FONT_NAME}-ttf"
+zip -r "${FONT_NAME}-otf.zip" "${FONT_NAME}-otf"
 
-ttfautohint --fallback-stem-width=60  --stem-width-mode="nnn" --no-info "Monocraft.ttc" "hinted-Monocraft.ttc"
-mv "hinted-Monocraft.ttc" "Monocraft.ttc"
+ttfautohint --fallback-stem-width=60  --stem-width-mode="nnn" --no-info "${FONT_NAME}.ttc" "hinted-${FONT_NAME}.ttc"
+mv "hinted-${FONT_NAME}.ttc" "${FONT_NAME}.ttc"
 
-if [ $# -ne 0 ] && [ $1 = "nerd" ]
+if [ $# -ne 0 ] && [ "$1" = "nerd" ]
 then
 	echo "Building Nerd Fonts"
 	cd ../build
-	fontforge --script FontPatcher/font-patcher --complete --careful --mono --makegroups -1 '../dist/Monocraft.ttc'
-	mv 'Monocraft.ttc' '../dist/Monocraft-nerd-fonts-patched.ttc'
+	fontforge --script FontPatcher/font-patcher --complete --careful --mono --makegroups -1 "../dist/${FONT_NAME}.ttc"
+	mv "${FONT_NAME}.ttc" "../dist/${FONT_NAME}-nerd-fonts-patched.ttc"
 	cd ../dist
 fi
 
