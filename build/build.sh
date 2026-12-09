@@ -8,7 +8,7 @@ cd ../src
 rm -rf ../dist
 mkdir -p ../dist
 
-python ../src/monocraft.py -a --output-ttc
+python ../src/monocrafteck.py -a --output-ttc
 
 cd ../dist
 mkdir -p "${FONT_NAME}-otf/weights"

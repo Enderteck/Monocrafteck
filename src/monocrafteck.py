@@ -1,4 +1,4 @@
-# {FONT_NAME}, a monospaced font for developers who like Minecraft a bit too much.
+# Monocrafteck, a monospaced font for developers who like Minecraft a bit too much.
 # Copyright (C) 2022-2024 Idrees Hassan
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -194,13 +194,13 @@ def generateFont(
 
 	print(f"Generated {len(characters)} characters")
 
-	outputDir = "../dist/"
+	outputDir = "../generated/"
 	if not os.path.exists(outputDir):
 		os.makedirs(outputDir)
 
 	if output_ttc:
 		fontList[0].generateTtc(
-			outputDir + "{FONT_NAME}-no-ligatures.ttc",
+			outputDir + FONT_NAME + "-no-ligatures.ttc",
 			[i for i in fontList[1:] if i is not None],
 			ttcflags=("merge",),
 			layer=1,
@@ -237,7 +237,7 @@ def generateFont(
 	if output_ttc:
 		print("Generating ttc bundle...")
 		fontList[0].generateTtc(
-			outputDir + "{FONT_NAME}.ttc",
+			outputDir + FONT_NAME + ".ttc",
 			[i for i in fontList[1:] if i is not None],
 			ttcflags=("merge",),
 			layer=1,
