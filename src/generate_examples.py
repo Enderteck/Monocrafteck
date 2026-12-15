@@ -11,8 +11,10 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
+FONT_NAME = "Monocrafteck"
+
 def generateExamples(characters, ligatures, charactersByCodepoint):
-	terminalOutput = 26*"-" + " Monocraft " + 26*"-"
+	terminalOutput = 26*"-" + " " + FONT_NAME + " " + 26*"-"
 	index = 0
 	for character in characters:
 		if character["codepoint"] == 32:
@@ -24,7 +26,7 @@ def generateExamples(characters, ligatures, charactersByCodepoint):
 
 	print(terminalOutput)
 
-	characterOutput = "--- Monocraft ---\n\n"
+	characterOutput = "--- FONT_NAME ---\n\n"
 	for i in range(65, 91):
 		characterOutput += chr(i) + " "
 	characterOutput += "\n"

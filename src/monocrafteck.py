@@ -28,8 +28,8 @@ PIXEL_SIZE = 120
 FONT_NAME = "Monocrafteck"
 WEIGHT_STROKE_OFFSETS = {
 	"Black": 0.3,
-	"Bold": 0.2,
-	"Demi": 0.1,
+	"Bold": 0.1,
+	"Demi": 0.05,
 	"Light": -0.1,
 	"Extra-Light": -0.3,
 }
